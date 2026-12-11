@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#171d19">
+    <meta name="description" content="一只可以观察鱼群、亲手投喂的实时淡水鱼缸。">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23171d19'/%3E%3Cpath d='M4 9h24v14H4zM4 17c4 0 4-3 8-3s4 3 8 3 4-3 8-3' fill='none' stroke='%23b9c591' stroke-width='1.4'/%3E%3C/svg%3E">
+    <title>静水 · 淡水鱼缸</title>
+    <script type="module" crossorigin src="./assets/index-3A8fMYt9.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BGBfr6RA.css">
+  </head>
+  <body>
+    <main class="aquarium">
+      <header class="masthead">
+        <div class="title">
+          <svg class="mark" width="33" height="33" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M2.5 10.5h31v17h-31zM3 21c4.9 0 4.9-4 9.9-4s5 4 10 4 5-4 10-4" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+            <path d="M9 30.5h18" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <h1>静水</h1>
+            <p>实时淡水鱼缸</p>
+          </div>
+        </div>
+        <p class="species">红绿灯鱼 · 三角灯 · 娃娃鼠</p>
+      </header>
+
+      <section class="viewport" aria-label="淡水草缸">
+        <canvas id="tank" tabindex="0" aria-label="可交互的鱼缸画面" aria-describedby="gestures"></canvas>
+        <p id="gestures" class="gestures">
+          <span class="mouse-hint">拖动环视 <b>·</b> 滚轮缩放</span>
+          <span class="touch-hint">拖动环视 <b>·</b> 双指缩放</span>
+          <span class="visually-hidden">也可用方向键环视，加号和减号缩放，投喂模式下按回车在画面中央投喂。</span>
+        </p>
+        <p id="feed-hint" class="feed-hint" hidden>轻触缸内投放饲料</p>
+        <p id="notice" class="notice" role="status" aria-live="polite"></p>
+        <p id="scene-error" class="scene-error" role="status" hidden></p>
+        <div id="record-badge" class="record-badge" hidden aria-label="正在录制"><span></span><time>00:00</time></div>
+      </section>
+
+      <footer class="deck">
+        <div class="controls" id="controls" aria-label="鱼缸控制">
+          <div class="actions">
+            <button id="feed" class="button button-feed" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16.5c2.25 0 2.25-1.5 4.5-1.5s2.25 1.5 4.5 1.5 2.25-1.5 4.5-1.5 2.25 1.5 4.5 1.5M5 20h14M12 3v4m0 5v.01M7 9v.01m10 0v.01"/></svg>
+              <span>投喂</span>
+            </button>
+            <button id="reset" class="button button-reset" type="button" title="回到默认视角">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.7 7.1M4 5v6h6"/></svg>
+              <span>复位</span>
+            </button>
+          </div>
+
+          <div class="environment">
+            <label class="dial" for="brightness">
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>灯光</span>
+              <input id="brightness" type="range" min="0" max="100" value="76">
+              <output for="brightness" id="brightness-value">76%</output>
+            </label>
+            <label class="dial" for="flow">
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h12a2 2 0 1 0-2-2M3 12h16a2 2 0 1 1-2 2M3 16h8a2 2 0 1 1-2 2"/></svg>水流</span>
+              <input id="flow" type="range" min="0" max="100" value="40">
+              <output for="flow" id="flow-value">40%</output>
+            </label>
+          </div>
+
+          <div class="capture">
+            <button id="record" class="button button-record" type="button" aria-pressed="false">
+              <svg class="record-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" class="record-dot"/><rect x="9" y="9" width="6" height="6" rx=".8" class="stop-dot"/></svg>
+              <span id="record-label">录制</span>
+            </button>
+            <a id="save-recording" class="button save-recording" hidden>保存录像</a>
+          </div>
+        </div>
+        <button id="toggle-controls" class="button icon-button" type="button" aria-label="隐藏控制栏" title="隐藏控制栏" aria-expanded="true" aria-controls="controls">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </footer>
+      <noscript><p class="noscript">请启用 JavaScript 以打开鱼缸。</p></noscript>
+    </main>
+  </body>
+</html>
