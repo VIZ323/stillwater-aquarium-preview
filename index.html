@@ -7,33 +7,51 @@
     <meta name="description" content="静水是一只可以近看、投喂和照料的实时淡水鱼缸。">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23171d19'/%3E%3Cpath d='M4 9h24v14H4zM4 17c4 0 4-3 8-3s4 3 8 3 4-3 8-3' fill='none' stroke='%23b9c591' stroke-width='1.5'/%3E%3C/svg%3E">
     <title>静水 · 淡水鱼缸</title>
-    <script type="module" crossorigin src="/stillwater-aquarium-preview/assets/index-fn02wDHh.js"></script>
-    <link rel="stylesheet" crossorigin href="/stillwater-aquarium-preview/assets/index-BGq8Y1h_.css">
+    <script type="module" crossorigin src="./assets/index-BmCl9rfi.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CniNd1gz.css">
   </head>
   <body>
     <main class="aquarium">
       <h1 class="visually-hidden">静水</h1>
       <section class="viewport" aria-label="淡水草缸">
         <canvas id="tank" tabindex="0" aria-label="可交互的鱼缸画面" aria-describedby="gestures"></canvas>
+        <span id="finger-point" hidden aria-hidden="true"></span>
         <span id="locator" hidden aria-hidden="true"></span>
       </section>
-      <p id="gestures" class="visually-hidden">拖动环视，双指或滚轮缩放。也可用方向键环视，加减号缩放，喂食时按回车在缸内投喂。</p>
+      <aside id="welcome" hidden aria-label="第一次观赏">
+        <span>轻点右侧箭头，可以喂食或看看鱼</span>
+        <button type="button" id="skip-welcome">知道了</button>
+      </aside>
+      <p id="gestures" class="visually-hidden">轻点鱼查看档案，拖动环视，双指或滚轮缩放。也可用方向键环视，加减号缩放，喂食时按回车在缸内投喂。</p>
       <p id="notice" class="notice" role="status" aria-live="polite"></p>
       <p id="scene-error" class="scene-error" role="status" hidden></p>
-      <div id="record-badge" class="record-badge" hidden aria-label="正在录制"><span></span><time>00:00</time></div>
+      <div id="record-badge" class="record-badge" hidden aria-label="正在录制"><span></span><time>00:00</time><small id="silent-track" hidden>仅画面</small></div>
 
+      <div id="follow-bar" class="mode-bar" hidden>
+        <p id="follow-label" role="status"></p>
+        <button class="mode-done" id="follow-back" type="button">返回原视角</button>
+        <button class="mode-done" id="follow-reset" type="button">整缸</button>
+      </div>
       <div id="mode-bar" class="mode-bar" hidden>
         <div id="scape-tools" hidden>
           <select id="scape-tool" aria-label="造景工具">
             <option value="sand">堆砂</option><option value="dig">挖砂</option>
             <option value="wood">沉木</option><option value="rock">岩石</option>
-            <option value="grass">迷你牛毛毡</option><option value="fern">水蕨</option>
+            <option value="grass">迷你牛毛毡</option><option value="fern">水蕨</option><option value="attach">附着蕨</option>
             <option value="inspect">查看水草</option><option value="trim">修剪水草</option>
             <option value="move">移栽与移动</option><option value="rotate">旋转 30°</option>
             <option value="remove">移除</option>
           </select>
           <button id="cover" class="mode-done" type="button">铺满</button>
           <button id="undo-scape" class="mode-done" type="button">撤销</button>
+        </div>
+        <div id="feed-tools" hidden>
+          <select id="feed-kind" aria-label="饲料沉降方式">
+            <option value="mixed">混合</option>
+            <option value="float">缓沉</option>
+            <option value="sink">快沉</option>
+          </select>
+          <select id="feed-count" aria-label="每次投喂粒数"></select>
         </div>
         <p id="mode-hint"></p>
         <button id="mode-done" class="mode-done" type="button">完成</button>
@@ -74,25 +92,34 @@
           <span>亮度</span><output for="brightness" id="brightness-value">76%</output>
           <input id="brightness" type="range" min="0" max="100" value="76">
         </label>
+        <label class="lamp-toggle"><input type="checkbox" id="lamp-auto">每天定时开灯</label>
+        <div id="lamp-hours" hidden>
+          <label>开灯<input id="lamp-start" type="time" required value="10:00"></label>
+          <label>关灯<input id="lamp-end" type="time" required value="18:00"></label>
+          <p id="lamp-status" class="panel-detail" role="status"></p>
+        </div>
       </section>
       <section id="panel-stock" class="tool-panel" aria-labelledby="stock-title" hidden>
         <h2 id="stock-title">鱼只</h2>
         <label class="visually-hidden" for="stock-choice">选择缸内鱼种</label>
         <select id="stock-choice"></select>
         <div class="quantity">
-          <button id="remove-fish" class="panel-button quantity-button" type="button" aria-label="移出一条">−</button>
+          <button id="remove-fish" class="panel-button quantity-button" type="button" aria-label="核对选中鱼的去向">−</button>
           <output id="stock-count" for="stock-choice" aria-live="polite">0 条</output>
           <button id="add-fish" class="panel-button quantity-button" type="button" aria-label="加一条">+</button>
         </div>
         <label class="juvenile"><input type="checkbox" id="stock-young">加号添加幼鱼</label>
+        <details><summary id="stock-overview">加鱼前查看</summary><p id="stock-plan" class="panel-detail"></p></details>
         <button class="panel-button" type="button" id="resume-bath" hidden>查看过水盒</button>
         <button class="panel-button" id="net" type="button">捞鱼 · 点选鱼身</button>
         <p id="stock-total" class="panel-detail"></p>
         <button id="recent-fish" type="button" class="panel-button" hidden></button>
         <div id="profile">
+          <button id="rescue-back" type="button" class="panel-button" hidden>返回缺氧护理</button>
           <label for="individual">个体档案</label>
           <select id="individual"></select>
           <p id="life-status" class="panel-detail"></p>
+          <button id="inspect-water" type="button" class="panel-button">查看水质</button>
           <details id="growth">
             <summary>成长记录</summary>
             <p id="length-gain" class="panel-detail"></p>
@@ -115,6 +142,7 @@
             <button class="panel-button" id="name-fish" type="submit">保存</button>
           </form>
           <button class="panel-button" id="find-fish" type="button">在缸中找它</button>
+          <button class="panel-button" id="follow-fish" type="button">跟随它</button>
           <div id="relocate">
             <label for="destination">转入鱼缸</label>
             <select id="destination"></select>
@@ -129,6 +157,7 @@
               <button type="button" id="mix-bath" class="panel-button">换入 20% 目标缸水</button>
               <button type="button" id="end-bath" class="panel-button">放回原缸</button>
             </div>
+            <details id="transfer-check"><summary>目标缸环境与混养</summary><p id="transfer-plan" class="panel-detail"></p></details>
             <button class="panel-button panel-primary" id="transfer" type="button">确认转缸</button>
             <p id="transfer-note" class="panel-detail"></p>
           </div>
@@ -140,10 +169,27 @@
         <select id="species-choice"></select>
         <p id="species-count" class="panel-detail" aria-live="polite"></p>
         <label class="juvenile"><input type="checkbox" id="species-young">从幼鱼养起</label>
+        <label class="stock-amount">加入数量<input id="species-amount" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+        <p id="species-plan" class="panel-detail" aria-live="polite"></p>
         <button id="insert-species" class="panel-button panel-primary" type="button">加入鱼缸</button>
       </section>
       <section id="panel-more" class="tool-panel" aria-labelledby="more-title" hidden>
         <h2 id="more-title">观赏</h2>
+        <details id="rescue-panel" hidden>
+          <summary>缺氧护理</summary>
+          <p class="panel-detail">检查对应水体的打氧与循环。溶氧回到 6 mg/L 后，可留在这里观察呼吸 30 秒。持续回稳后，游动和食欲会逐渐恢复。</p>
+          <button type="button" class="panel-button" id="rescue-watch">缸边护理</button>
+          <div id="rescue-info"></div>
+        </details>
+        <p id="clock-notice" class="panel-detail" role="status" hidden></p>
+        <details id="guide">
+          <summary>养鱼指南</summary>
+          <p class="panel-detail">轻点鱼看档案，拖动画面环视，双指缩放。在「鱼只」中也可选鱼跟随。想喂食时，点右侧「喂食」再轻点缸内。</p>
+          <p class="panel-detail">在「更多 → 我的鱼缸」另建空缸，原缸会保留。换设备前先导出备份，在新设备选「导入备份」。</p>
+          <div id="guide-care"></div>
+          <button class="panel-button" id="show-welcome" type="button">重看操作提示</button>
+        </details>
+        <button class="panel-button" id="finger" type="button">隔着玻璃逗鱼</button>
         <label class="dial" for="flow">
           <span>水流设定</span><output for="flow" id="flow-value">40%</output>
           <input id="flow" type="range" min="0" max="100" value="40">
@@ -156,8 +202,14 @@
           <p class="panel-detail">取出时暂时停泵，装回后恢复原设定。清洗会损失少量硝化能力。</p>
         </details>
         <button type="button" id="scape" class="panel-button" hidden>造景</button>
+        <p id="undo-scope" class="panel-detail" hidden>造景仅本页可撤销最近 20 步，切缸或重开后清空撤销记录。</p>
+        <details id="feeder"></details>
         <details id="water-test">
           <summary>水质与投喂</summary>
+          <div id="fish-water-context" hidden>
+            <p id="fish-water-reading" class="panel-detail"></p>
+            <button type="button" class="panel-button" id="return-to-fish"></button>
+          </div>
           <label class="dial" for="heater">
             <span>加热棒设定</span><output for="heater" id="heater-value">25 °C</output>
             <input id="heater" type="range" min="21" max="28" value="25" step="1">
@@ -170,10 +222,11 @@
           <button type="button" id="top-up" class="panel-button" disabled>已到原水位</button>
           <button type="button" id="siphon" class="panel-button">虹吸洗底 · 同步补水</button>
           <dl id="water-results"></dl>
-          <p class="panel-detail">各项氮浓度以 mg N/L 表示。游离氨氮是氨氮的一部分。仅估算本轮建档后的饲料影响，不代表实测水质。</p>
+          <p class="panel-detail">水量按水位和底床估算，未扣除石头和沉木排水量。游离氨氮已含在氨氮中。读数为模拟值。</p>
         </details>
         <details id="history">
           <summary>鱼缸记录</summary>
+          <button type="button" id="history-water" class="panel-button">查看当前水质</button>
           <div class="history-chart">
             <select id="history-metric" aria-label="水质指标"></select>
             <select id="history-period" aria-label="回看时长">
@@ -186,11 +239,13 @@
             <div id="history-axis" aria-hidden="true"></div>
             <input id="history-point" type="range" min="0" max="0" value="0" aria-label="回看水质读数">
             <p class="panel-detail" id="history-range"></p>
+            <p class="panel-detail" id="care-comparison" hidden></p>
           </div>
           <h3>养护记录</h3>
-          <p class="panel-detail" id="history-guide">点按操作，回看当时或此前的读数。</p>
+          <p class="panel-detail" id="history-guide">点按操作，比较最近的前后读数。</p>
           <ol id="history-events"></ol>
         </details>
+        <p class="panel-detail" role="status" id="sound-unavailable" hidden>声音暂不可用，仍可调整声音偏好和养护鱼缸。</p>
         <div class="sound-actions">
           <details id="sound-settings">
             <summary>声音</summary>
@@ -215,19 +270,50 @@
         </div>
         <details id="tanks">
           <summary>我的鱼缸</summary>
+          <div id="care-intro" hidden>
+            <p class="panel-detail" id="care-text">离开后，鱼缸仍按真实时间变化。离开前检查过滤、打氧和灯程。鱼遇险仍可救助，请先检查水质和设备。存档仅在当前浏览器，清理数据前请先导出。</p>
+            <button type="button" class="panel-button" id="dismiss-care">知道了</button>
+          </div>
+          <p id="tank-busy" class="panel-detail" role="status" hidden></p>
           <select id="tank-select" aria-label="选择鱼缸"></select>
-          <button class="panel-button" id="switch-tank" type="button">切换鱼缸</button>
+          <button class="panel-button" id="switch-tank" type="button" aria-describedby="tank-busy">切换鱼缸</button>
           <input id="tank-name" maxlength="18" placeholder="新缸名称（选填）" aria-label="新缸名称">
-          <button class="panel-button" id="create-tank" type="button">另建空缸</button>
-          <p id="tank-hint" role="status">另建空缸会保留原缸，建好后可从「更多」进入造景。存档仅在本机。</p>
+          <button class="panel-button" id="create-tank" type="button" aria-describedby="tank-busy">另建空缸</button>
+          <p id="tank-hint" role="status">另建空缸会保留原缸，建好后可从「更多」进入造景。</p>
+          <div class="backup">
+            <p class="panel-detail">仅保存在此浏览器。换设备或清理浏览数据前，请先导出全部鱼缸。</p>
+            <div class="backup-actions">
+              <button class="panel-button" type="button" id="backup-export">导出备份</button>
+              <button class="panel-button" type="button" id="backup-import">导入备份</button>
+            </div>
+            <input type="file" id="backup-file" hidden accept=".json,application/json">
+            <p id="backup-status" role="status"></p>
+            <div id="backup-preview" hidden>
+              <div id="backup-list"></div>
+              <button class="panel-button panel-primary" id="backup-confirm" type="button">确认添加并打开</button>
+              <button class="panel-button" id="backup-cancel" type="button">取消</button>
+            </div>
+          </div>
         </details>
         <button id="reset" class="panel-button" type="button">复位视角</button>
         <button id="full-view" class="panel-button" type="button">查看整缸</button>
         <button id="fullscreen" class="panel-button" type="button" hidden>进入全屏</button>
         <button id="record" class="panel-button" type="button" aria-pressed="false"><span id="record-label">录制</span></button>
+        <p id="record-info" class="panel-detail" role="status" hidden></p>
         <a id="save-recording" class="panel-button" hidden>保存录像</a>
       </section>
       <noscript><p class="scene-error">请启用 JavaScript 以打开鱼缸。</p></noscript>
     </main>
+    <dialog id="move-review" aria-labelledby="move-title">
+      <strong id="move-title">核对转缸</strong>
+      <p id="move-details"></p>
+      <button type="button" id="keep-fish" autofocus class="panel-button panel-primary">取消，保留原鱼</button>
+      <button type="button" id="review-transfer" class="panel-button">查看转缸详情</button>
+    </dialog>
+    <aside id="save-problem" role="alert" hidden>
+      <span id="save-reason"></span>
+      <button id="retry-save" type="button">重试保存</button>
+      <button id="reload-save" type="button">放弃未存改动并重读</button>
+    </aside>
   </body>
 </html>
