@@ -1,0 +1,1 @@
+export{t as portraitFactory}from"./v3-companion-portrait-ByPzpSx7.js";
