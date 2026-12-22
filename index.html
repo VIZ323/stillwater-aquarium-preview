@@ -7,13 +7,24 @@
     <meta name="description" content="静水是一只可以近看、投喂和照料的实时淡水鱼缸。">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23171d19'/%3E%3Cpath d='M4 9h24v14H4zM4 17c4 0 4-3 8-3s4 3 8 3 4-3 8-3' fill='none' stroke='%23b9c591' stroke-width='1.5'/%3E%3C/svg%3E">
     <title>静水 · 淡水鱼缸</title>
-    <script type="module" crossorigin src="/stillwater-aquarium-preview/assets/index-pVjR92AO.js"></script>
-    <link rel="modulepreload" crossorigin href="/stillwater-aquarium-preview/assets/three.module-B38qMXrK.js">
-    <link rel="modulepreload" crossorigin href="/stillwater-aquarium-preview/assets/habitat-U21-71dh.js">
-    <link rel="modulepreload" crossorigin href="/stillwater-aquarium-preview/assets/fish-BgGMEIDA.js">
-    <link rel="modulepreload" crossorigin href="/stillwater-aquarium-preview/assets/life-uHHPa5-H.js">
-    <link rel="modulepreload" crossorigin href="/stillwater-aquarium-preview/assets/v3-creek-xWU1NQXA.js">
-    <link rel="stylesheet" crossorigin href="/stillwater-aquarium-preview/assets/index-DswSzXaj.css">
+    <script type="module" crossorigin src="/stillwater-aquarium-preview/assets/index-CfdihgXt.js"></script>
+    <link rel="modulepreload" crossorigin href="/stillwater-aquarium-preview/assets/standard48-DZNjagWt.js">
+    <link rel="modulepreload" crossorigin href="/stillwater-aquarium-preview/assets/three.core-D47bmXKm.js">
+    <link rel="modulepreload" crossorigin href="/stillwater-aquarium-preview/assets/loach54-BJR-C0Gp.js">
+    <link rel="modulepreload" crossorigin href="/stillwater-aquarium-preview/assets/crab-CKC00uaJ.js">
+    <link rel="modulepreload" crossorigin href="/stillwater-aquarium-preview/assets/BufferGeometryUtils-Ra1y3Wzz.js">
+    <link rel="modulepreload" crossorigin href="/stillwater-aquarium-preview/assets/aeration-CNHTp3z_.js">
+    <link rel="modulepreload" crossorigin href="/stillwater-aquarium-preview/assets/development-pxCoI3yA.js">
+    <link rel="modulepreload" crossorigin href="/stillwater-aquarium-preview/assets/life-BItpjCGy.js">
+    <link rel="modulepreload" crossorigin href="/stillwater-aquarium-preview/assets/platy51-DWo2Qn4C.js">
+    <link rel="modulepreload" crossorigin href="/stillwater-aquarium-preview/assets/kit48-CPoQul5b.js">
+    <link rel="modulepreload" crossorigin href="/stillwater-aquarium-preview/assets/v3-specimens-DxzCMfEy.js">
+    <link rel="modulepreload" crossorigin href="/stillwater-aquarium-preview/assets/v3-creek-DM4141qg.js">
+    <link rel="modulepreload" crossorigin href="/stillwater-aquarium-preview/assets/v3-display-CC-r8FSf.js">
+    <link rel="modulepreload" crossorigin href="/stillwater-aquarium-preview/assets/portrait-o5JaoPcq.js">
+    <link rel="modulepreload" crossorigin href="/stillwater-aquarium-preview/assets/v3-memory-extra-PL25DCvV.js">
+    <link rel="stylesheet" crossorigin href="/stillwater-aquarium-preview/assets/v3-display-BngoGUd0.css">
+    <link rel="stylesheet" crossorigin href="/stillwater-aquarium-preview/assets/index-Diq0wX1J.css">
   </head>
   <body>
     <main class="aquarium">
@@ -38,12 +49,13 @@
       </div>
       <div id="follow-bar" class="mode-bar" hidden>
         <p id="follow-label" role="status"></p>
-        <select id="follow-grain" aria-label="仅本次跟随的单粒类型，不改全缸偏好" hidden>
+        <select id="follow-grain" aria-label="此鱼跟随时的单粒类型，不改全缸偏好" hidden>
           <option value="mixed">混合</option>
           <option value="float">缓沉</option>
           <option value="sink">快沉</option>
+          <option value="near">近投</option>
         </select>
-        <button class="mode-done" id="follow-feed" type="button" aria-label="在这条鱼上方的水面投一粒饲料">投一粒</button>
+        <button class="mode-done" id="follow-feed" type="button" aria-label="按所选方式在这条鱼附近投一粒饲料">投一粒</button>
         <button class="mode-done" id="follow-back" type="button">返回原视角</button>
         <button class="mode-done" id="follow-reset" type="button">整缸</button>
       </div>
@@ -58,7 +70,7 @@
               <option value="buy-rock">店 · 岩石</option>
             </optgroup>
             <option value="inspect">查看水草</option><option value="trim">修剪水草</option>
-            <option value="move">移栽与移动</option><option value="rotate">旋转 30°</option><option value="fine">精调木石</option>
+            <option value="move">移栽与移动</option><option value="rotate">旋转 15°</option><option value="fine">精调木石</option>
             <option value="remove">收回 / 移除</option>
           </select>
           <button id="cover" class="mode-done" type="button">铺满</button>
@@ -77,7 +89,7 @@
       </div>
 
       <aside class="tool-dock" aria-label="鱼缸工具">
-        <button id="toggle-controls" class="tool-toggle" type="button" aria-expanded="false" aria-controls="controls" aria-label="展开工具栏">
+        <button id="toggle-controls" disabled class="tool-toggle" type="button" aria-expanded="false" aria-controls="controls" aria-label="展开工具栏">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
         </button>
         <nav class="tool-list" id="controls" aria-label="养护操作" hidden>
@@ -131,7 +143,7 @@
         <label class="juvenile"><input type="checkbox" id="stock-young">加号添加幼鱼</label>
         <details><summary id="stock-overview">加鱼前查看</summary><p id="stock-plan" class="panel-detail"></p></details>
         <button class="panel-button" type="button" id="resume-bath" hidden>查看过水盒</button>
-        <button class="panel-button" id="net" type="button">捞鱼 · 点选鱼身</button>
+        <button class="panel-button" id="net" type="button">捞鱼 · 点鱼撒网</button>
         <p id="stock-total" class="panel-detail"></p>
         <button id="recent-fish" type="button" class="panel-button" hidden></button>
         <div id="profile">
@@ -190,7 +202,7 @@
         <select id="species-choice"></select>
         <p id="species-count" class="panel-detail" aria-live="polite"></p>
         <label class="juvenile"><input type="checkbox" id="species-young">从幼鱼养起</label>
-        <label class="stock-amount">加入数量<input id="species-amount" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+        <div class="stock-amount"><label for="species-amount">加入数量</label><button type="button" id="species-less" aria-label="减少数量">−</button><input id="species-amount" type="number" inputmode="numeric" min="1" step="1" value="1"><button type="button" id="species-more" aria-label="增加数量">＋</button></div>
         <p id="species-plan" class="panel-detail" aria-live="polite"></p>
         <button id="insert-species" class="panel-button panel-primary" type="button">加入鱼缸</button>
       </section>
@@ -206,7 +218,7 @@
         <details id="guide">
           <summary>养鱼指南</summary>
           <p class="panel-detail">轻点鱼看档案，拖动画面环视，双指缩放。在「鱼只」中也可选鱼跟随。想喂食时，点右侧「喂食」再轻点缸内。</p>
-          <p class="panel-detail">在「更多 → 我的鱼缸」另建空缸，原缸会保留。换设备前先导出备份，在新设备选「导入备份」。</p>
+          <p class="panel-detail">在「更多 → 我的鱼缸」新建鱼缸，原缸会保留。换设备前先导出备份，在新设备选「导入备份」。</p>
           <div id="guide-care"></div>
           <button class="panel-button" id="show-welcome" type="button">重看操作提示</button>
         </details>
@@ -300,9 +312,8 @@
           <p id="tank-busy" class="panel-detail" role="status" hidden></p>
           <select id="tank-select" aria-label="选择鱼缸"></select>
           <button class="panel-button" id="switch-tank" type="button" aria-describedby="tank-busy">切换鱼缸</button>
-          <input id="tank-name" maxlength="18" placeholder="新缸名称（选填）" aria-label="新缸名称">
-          <button class="panel-button" id="create-tank" type="button" aria-describedby="tank-busy">另建空缸</button>
-          <p id="tank-hint" role="status">另建空缸会保留原缸，建好后可从四格进入造景。</p>
+          <button class="panel-button" id="create-tank" type="button" aria-describedby="tank-busy">新建鱼缸</button>
+          <p id="tank-hint" role="status">新缸保留原有作品，鱼虾蟹可免费转缸。</p>
           <div class="backup">
             <p class="panel-detail">清理站点数据会移除鱼缸。换设备、浏览器或网址前，请先导出全部鱼缸。在新站点打开「工具 → 缸名 → 导入备份」，选择保存的文件。</p>
             <div class="backup-actions">
@@ -338,7 +349,7 @@
       </label>
       <div id="decor-fit" hidden>
         <label>角度 <input id="fit-angle" type="range" min="0" max="359" step="1"><output></output></label>
-        <label>尺寸 <input id="fit-size" type="range" min="65" max="135" step="1"><output></output></label>
+        <label>尺寸 <input id="fit-size" type="range" min="50" max="180" step="1"><output></output></label>
       </div>
       <label id="patch-field" hidden>种法
         <select id="patch-mode"><option value="one">单丛</option><option value="patch">成片 · 1 丛</option><option value="three">连植 · 3 丛</option></select>

@@ -69,3 +69,21 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+Fish Kit — CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Model reference credits (measurements, markings and motion adapted for gameplay)
+Kai Löhr, iNaturalist observation 283975558, photo 510305340 (CC BY).
+https://www.inaturalist.org/observations/283975558
+Kaden Slone, iNaturalist observation 179504944 (CC BY).
+https://www.inaturalist.org/observations/179504944
+von Rintelen & Cai (2009), figures 4–6, photos Chris Lukhaup (CC BY 4.0).
+https://doi.org/10.5281/zenodo.5342080
+Chia & Ng (2006), figures 1, 27–28, 32, 35 (CC BY 4.0).
+https://doi.org/10.5281/zenodo.13245648
+https://doi.org/10.5281/zenodo.13245704
+https://doi.org/10.5281/zenodo.13245706
+https://doi.org/10.5281/zenodo.13245716
+https://doi.org/10.5281/zenodo.13245726
+https://creativecommons.org/licenses/by/4.0/
